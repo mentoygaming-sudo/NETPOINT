@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Net Point Digital Speedtest - Measure your real internet speed">
+    <title>Net Point - Digital Speed Check</title>
+    <link rel="stylesheet" href="speedtest-style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+</head>
+
+<body>
+    <!-- 3D Animation Background -->
+    <div id="canvas-container"></div>
+
+    <div class="speedtest-app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>NET <span>POINT</span></h1>
+                <p class="subtitle">Digital Speed Check</p>
+            </div>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </header>
+
+        <!-- Main Container -->
+        <main class="main-container">
+            <!-- Digital Display Section -->
+            <div class="digital-display-section">
+                <div class="speed-readout-container">
+                    <div class="glow-ring"></div>
+                    <div class="speed-value" id="speedValue">00.0</div>
+                    <div class="speed-unit" id="speedUnit">Mbps</div>
+                    <div class="speed-label" id="speedLabel">READY</div>
+                </div>
+
+                <!-- GO Button -->
+                <button class="go-button" id="goButton">
+                    <span class="button-text">START</span>
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="result-card">
+                    <div class="result-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </div>
+                    <div class="result-label">PING</div>
+                    <div class="result-value" id="pingValue">--</div>
+                    <div class="result-unit">ms</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M2 12l10-10 10 10" />
+                        </svg>
+                    </div>
+                    <div class="result-label">DOWNLOAD</div>
+                    <div class="result-value" id="downloadValue">--</div>
+                    <div class="result-unit">Mbps</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22V2M2 12l10 10 10-10" />
+                        </svg>
+                    </div>
+                    <div class="result-label">UPLOAD</div>
+                    <div class="result-value" id="uploadValue">--</div>
+                    <div class="result-unit">Mbps</div>
+                </div>
+            </div>
+
+            <!-- Server Info -->
+            <div class="server-info">
+                <div class="info-item">
+                    <span class="info-label">Server:</span>
+                    <span class="info-value">Net Point - Global CDN</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Connection:</span>
+                    <span class="info-value" id="connectionType">Analyzing...</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="animation.js"></script>
+    <script src="speedtest-script.js"></script>
+</body>
+
+</html>
